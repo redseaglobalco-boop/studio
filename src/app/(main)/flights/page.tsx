@@ -13,17 +13,19 @@ import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "cmdk";
-import { useToast } from "@/hooks/use-toast";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const cities = [
-  { value: "jeddah", label: "جدة" },
+  { value: "sanaa", label: "صنعاء" },
+  { value: "aden", label: "عدن" },
   { value: "riyadh", label: "الرياض" },
+  { value: "jeddah", label: "جدة" },
   { value: "dammam", label: "الدمام" },
   { value: "cairo", label: "القاهرة" },
   { value: "dubai", label: "دبي" },
   { value: "istanbul", label: "اسطنبول" },
   { value: "london", label: "لندن" },
+  { value: "amman", label: "عمان" },
+  { value: "mumbai", label: "مومباي" },
 ];
 
 function Combobox({
@@ -31,7 +33,7 @@ function Combobox({
   placeholder,
   emptyMessage,
   value,
-  onSelect
+  onSelect,
 }: {
   items: { value: string; label: string }[];
   placeholder: string;
@@ -59,15 +61,15 @@ function Combobox({
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
         <Command>
           <CommandInput placeholder={placeholder} />
-          <CommandEmpty>{emptyMessage}</CommandEmpty>
           <CommandList>
+            <CommandEmpty>{emptyMessage}</CommandEmpty>
             <CommandGroup>
               {items.map((item) => (
                 <CommandItem
                   key={item.value}
-                  value={item.value}
-                  onSelect={(currentValue) => {
-                    onSelect(currentValue === value ? "" : currentValue);
+                  value={item.label}
+                  onSelect={() => {
+                    onSelect(item.value === value ? "" : item.value);
                     setOpen(false);
                   }}
                 >
@@ -88,12 +90,24 @@ function Combobox({
   );
 }
 
-function BookingForm({ fromCity, toCity, travelDate }: { fromCity: string, toCity: string, travelDate: Date | undefined }) {
+
+export default function FlightsPage() {
+  const [date, setDate] = useState<Date | undefined>();
+  const [fromCity, setFromCity] = useState('');
+  const [toCity, setToCity] = useState('');
+
+  useEffect(() => {
+    // We are setting the date on the client side to avoid hydration mismatch
+    setDate(new Date());
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
     const name = formData.get("name");
     const phone = formData.get("phone");
+    const passengers = formData.get("passengers");
+    const airline = formData.get("airline");
 
     const message = `
       *طلب حجز طيران جديد*
@@ -101,53 +115,16 @@ function BookingForm({ fromCity, toCity, travelDate }: { fromCity: string, toCit
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
 
-      *شركة الطيران:* الخطوط السعودية
+      *شركة الطيران:* ${airline || 'غير محدد'}
       *من:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
       *إلى:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
-      *تاريخ السفر:* ${travelDate ? format(travelDate, "PPP") : "غير محدد"}
-      *عدد المسافرين:* 1
+      *تاريخ السفر:* ${date ? format(date, "PPP") : "غير محدد"}
+      *عدد المسافرين:* ${passengers}
 
       الرجاء تأكيد الحجز.
     `;
     const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="name">الاسم الكامل</Label>
-        <Input id="name" name="name" placeholder="ادخل اسمك الكامل" required />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="phone">رقم الهاتف</Label>
-        <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
-      </div>
-      <Button type="submit" className="w-full">إرسال طلب الحجز</Button>
-    </form>
-  );
-}
-
-
-export default function FlightsPage() {
-  const [date, setDate] = useState<Date | undefined>();
-  const [fromCity, setFromCity] = useState('');
-  const [toCity, setToCity] = useState('');
-
-  const { toast } = useToast();
-  
-  useEffect(() => {
-    // We are setting the date on the client side to avoid hydration mismatch
-    setDate(new Date());
-  }, []);
-
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "جاري البحث...",
-      description: "تم العثور على نتائج. يمكنك الآن الحجز.",
-    });
   };
 
   return (
@@ -158,22 +135,18 @@ export default function FlightsPage() {
           <CardDescription>ابحث عن أفضل أسعار رحلات الطيران واحجز بسهولة.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSearch} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>شركة الطيران</Label>
-                <Select dir="rtl">
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر شركة الطيران" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="saudia">الخطوط السعودية</SelectItem>
-                    <SelectItem value="flynas">طيران ناس</SelectItem>
-                    <SelectItem value="flyadeal">طيران أديل</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Label htmlFor="name">الاسم الكامل</Label>
+                <Input id="name" name="name" placeholder="ادخل اسمك الكامل" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">رقم الهاتف</Label>
+                <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
               </div>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>من (مدينة / دولة)</Label>
@@ -196,8 +169,33 @@ export default function FlightsPage() {
                 />
               </div>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
+                <Label>شركة الطيران</Label>
+                <Select dir="rtl" name="airline">
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر شركة الطيران" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="saudia">الخطوط السعودية</SelectItem>
+                    <SelectItem value="yemenia">الخطوط الجوية اليمنية</SelectItem>
+                    <SelectItem value="flynas">طيران ناس</SelectItem>
+                    <SelectItem value="flyadeal">طيران أديل</SelectItem>
+                    <SelectItem value="emirates">طيران الإمارات</SelectItem>
+                    <SelectItem value="qatar-airways">الخطوط الجوية القطرية</SelectItem>
+                    <SelectItem value="other">أخرى</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+               <div className="space-y-2">
+                <Label htmlFor="passengers">عدد المسافرين</Label>
+                <Input id="passengers" type="number" name="passengers" placeholder="1" defaultValue="1" required/>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+               <div className="space-y-2">
                 <Label>تاريخ السفر</Label>
                 <Popover>
                   <PopoverTrigger asChild>
@@ -217,50 +215,10 @@ export default function FlightsPage() {
                   </PopoverContent>
                 </Popover>
               </div>
-              <div className="space-y-2">
-                <Label>عدد المسافرين</Label>
-                <div className="relative">
-                    <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input type="number" placeholder="1" className="pr-10" />
-                </div>
-              </div>
             </div>
-            <Button type="submit" className="w-full" size="lg">بحث</Button>
-          </form>
 
-          <div className="mt-8 border-t pt-8">
-            <h3 className="font-headline text-xl font-bold mb-4">نتائج البحث</h3>
-            <Card>
-                <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                         <div className="bg-muted p-3 rounded-lg">
-                            <Plane className="h-6 w-6 text-primary"/>
-                        </div>
-                        <div>
-                            <p className="font-bold">الخطوط السعودية</p>
-                            <p className="text-sm text-muted-foreground">الإقلاع: 10:00 ص - الوصول: 12:30 م</p>
-                        </div>
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                         <p className="font-bold text-lg text-primary">850 SAR</p>
-                          <Dialog>
-                            <DialogTrigger asChild>
-                                <Button className="w-full sm:w-auto">حجز</Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-[425px]">
-                                <DialogHeader>
-                                    <DialogTitle>إكمال الحجز</DialogTitle>
-                                    <DialogDescription>
-                                        الرجاء إدخال بياناتك لإرسال طلب الحجز.
-                                    </DialogDescription>
-                                </DialogHeader>
-                                <BookingForm fromCity={fromCity} toCity={toCity} travelDate={date} />
-                            </DialogContent>
-                          </Dialog>
-                    </div>
-                </CardContent>
-            </Card>
-          </div>
+            <Button type="submit" className="w-full" size="lg">إرسال طلب الحجز</Button>
+          </form>
         </CardContent>
       </Card>
     </div>
