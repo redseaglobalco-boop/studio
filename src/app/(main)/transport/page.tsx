@@ -63,9 +63,9 @@ function Combobox({
               {items.map((item) => (
                 <CommandItem
                   key={item.value}
-                  value={item.value}
-                  onSelect={(currentValue) => {
-                    onSelect(currentValue === value ? "" : currentValue);
+                  value={item.label}
+                  onSelect={() => {
+                    onSelect(item.value === value ? "" : item.value);
                     setOpen(false);
                   }}
                 >
@@ -188,7 +188,7 @@ export default function TransportPage() {
             {serviceType === 'السفر' && (
               <div className="space-y-2">
                 <Label htmlFor="passport">إرفاق صورة الجواز</Label>
-                <Input id="passport" name="passport" type="file" className="file:ml-4 file:font-semibold file:text-primary" />
+                <Input id="passport" name="passport" type="file" required className="file:ml-4 file:font-semibold file:text-primary" />
                 <p className="text-xs text-muted-foreground">مطلوب فقط في حالة السفر.</p>
               </div>
             )}
