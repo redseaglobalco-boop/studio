@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "cmdk";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -57,8 +57,8 @@ function Combobox({
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
         <Command>
           <CommandInput placeholder={placeholder} />
-          <CommandEmpty>{emptyMessage}</CommandEmpty>
           <CommandList>
+            <CommandEmpty>{emptyMessage}</CommandEmpty>
             <CommandGroup>
               {items.map((item) => (
                 <CommandItem
@@ -95,23 +95,32 @@ export default function TransportPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
-    const name = formData.get("name");
+    const name = formData.get("name") as string;
     const phone = formData.get("phone");
     const selectedService = formData.get("service-type");
     const passengers = formData.get("passengers");
 
     let message = `
-      *طلب خدمة نقل بري جديدة*
+*طلب خدمة نقل بري جديدة*
 
-      *الاسم:* ${name}
-      *رقم الهاتف:* ${phone}
-      *مكان الانطلاق:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
-      *مكان الوصول:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
-      *الخدمة المطلوبة:* ${selectedService}
-      *عدد الركاب:* ${passengers}
+*الاسم:* ${name}
+*رقم الهاتف:* ${phone}
+*مكان الانطلاق:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
+*مكان الوصول:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
+*الخدمة المطلوبة:* ${selectedService}
+*عدد الركاب:* ${passengers}
+`;
 
-      الرجاء التواصل لتأكيد الطلب.
-    `;
+    if (selectedService === 'السفر') {
+        const firstName = name ? name.split(' ')[0] : '';
+        message += `
+سيدي العميل "${firstName}" الرجاء إرسال صورة الجواز هنا.
+`;
+    }
+
+    message += `
+الرجاء التواصل لتأكيد الطلب.`;
+
 
     const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message.trim())}`;
     window.open(whatsappUrl, "_blank");
