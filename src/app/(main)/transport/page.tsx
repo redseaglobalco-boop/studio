@@ -63,9 +63,9 @@ function Combobox({
               {items.map((item) => (
                 <CommandItem
                   key={item.value}
-                  value={item.label}
-                  onSelect={() => {
-                    onSelect(item.value === value ? "" : item.value);
+                  value={item.value}
+                  onSelect={(currentValue) => {
+                    onSelect(currentValue === value ? "" : currentValue);
                     setOpen(false);
                   }}
                 >
