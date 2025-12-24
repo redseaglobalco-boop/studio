@@ -8,6 +8,8 @@ import { hajjUmrahPackages } from "@/lib/data";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useState } from "react";
 
 function RegistrationForm({ packageType }: { packageType: string }) {
   const handleSubmit = (e: React.FormEvent) => {
@@ -17,7 +19,7 @@ function RegistrationForm({ packageType }: { packageType: string }) {
     const phone = formData.get("phone");
 
     const message = `
-      *طلب تسجيل في باقة الحج/العمرة*
+      *طلب تسجيل في باقة*
 
       *نوع الباقة:* ${packageType}
       *الاسم:* ${name}
@@ -43,10 +45,70 @@ function RegistrationForm({ packageType }: { packageType: string }) {
 }
 
 export default function HajjUmrahPage() {
+    const [visaType, setVisaType] = useState("عمرة");
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const formData = new FormData(e.target as HTMLFormElement);
+        const name = formData.get("name") as string;
+        const phone = formData.get("phone");
+    
+        let message = `
+*طلب جديد: حج/عمرة*
+
+*الاسم:* ${name}
+*رقم الهاتف:* ${phone}
+*نوع التأشيرة:* ${visaType}
+`;
+    
+        message += `\nالرجاء التواصل لتأكيد الطلب.`;
+    
+        const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message.trim())}`;
+        window.open(whatsappUrl, "_blank");
+      };
+
+
   return (
-    <div className="container py-6">
-      <div className="text-center mb-8">
-        <h1 className="font-headline text-3xl font-bold">باقات الحج والعمرة</h1>
+    <div className="container py-6 space-y-8">
+       <Card>
+        <CardHeader>
+          <CardTitle className="font-headline">تسجيل لبرامج الحج والعمرة</CardTitle>
+          <CardDescription>املأ النموذج لطلب تأشيرة حج أو عمرة، وسنتواصل معك.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="name-main">الاسم الكامل</Label>
+                <Input id="name-main" name="name" placeholder="ادخل اسمك الكامل" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone-main">رقم الهاتف</Label>
+                <Input id="phone-main" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+               <div className="space-y-2">
+                <Label>نوع التأشيرة</Label>
+                <Select dir="rtl" name="visa-type" value={visaType} onValueChange={setVisaType}>
+                  <SelectTrigger><SelectValue placeholder="اختر نوع التأشيرة" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="حج">حج</SelectItem>
+                    <SelectItem value="عمرة">عمرة</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            <Button type="submit" className="w-full" size="lg">إرسال الطلب</Button>
+          </form>
+        </CardContent>
+      </Card>
+
+
+      <div className="text-center">
+        <h2 className="font-headline text-2xl font-bold">باقاتنا المميزة</h2>
         <p className="text-muted-foreground">اختر الباقة التي تناسبك لرحلة إيمانية لا تنسى.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -80,7 +142,7 @@ export default function HajjUmrahPage() {
             <CardFooter className="p-6">
               <Dialog>
                 <DialogTrigger asChild>
-                  <Button className="w-full" size="lg">تسجيل</Button>
+                  <Button className="w-full" size="lg">تسجيل في الباقة</Button>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[425px]">
                   <DialogHeader>
