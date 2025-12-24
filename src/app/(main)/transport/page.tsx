@@ -6,17 +6,95 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "cmdk";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const cities = [
+  { value: "sanaa", label: "صنعاء" },
+  { value: "aden", label: "عدن" },
+  { value: "taiz", label: "تعز" },
+  { value: "hodeidah", label: "الحديدة" },
+  { value: "ib", label: "إب" },
+  { value: "riyadh", label: "الرياض" },
+  { value: "jeddah", label: "جدة" },
+  { value: "dammam", label: "الدمام" },
+  { value: "makkah", label: "مكة المكرمة" },
+  { value: "madinah", label: "المدينة المنورة" },
+];
+
+function Combobox({
+  items,
+  placeholder,
+  emptyMessage,
+  value,
+  onSelect,
+}: {
+  items: { value: string; label: string }[];
+  placeholder: string;
+  emptyMessage: string;
+  value: string;
+  onSelect: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-full justify-between"
+        >
+          {value
+            ? items.find((item) => item.value === value)?.label
+            : placeholder}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+        <Command>
+          <CommandInput placeholder={placeholder} />
+          <CommandEmpty>{emptyMessage}</CommandEmpty>
+          <CommandGroup>
+            {items.map((item) => (
+              <CommandItem
+                key={item.value}
+                value={item.value}
+                onSelect={(currentValue) => {
+                  onSelect(currentValue === value ? "" : currentValue);
+                  setOpen(false);
+                }}
+              >
+                <Check
+                  className={cn(
+                    "mr-2 h-4 w-4",
+                    value === item.value ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                {item.label}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 
 export default function TransportPage() {
   const [serviceType, setServiceType] = useState("السفر");
+  const [fromCity, setFromCity] = useState('');
+  const [toCity, setToCity] = useState('');
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
     const name = formData.get("name");
     const phone = formData.get("phone");
-    const from = formData.get("from-city");
-    const to = formData.get("to-city");
     const selectedService = formData.get("service-type");
     const passengers = formData.get("passengers");
 
@@ -25,8 +103,8 @@ export default function TransportPage() {
 
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
-      *مكان الانطلاق:* ${from}
-      *مكان الوصول:* ${to}
+      *مكان الانطلاق:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
+      *مكان الوصول:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
       *الخدمة المطلوبة:* ${selectedService}
       *عدد الركاب:* ${passengers}
     `;
@@ -50,7 +128,7 @@ export default function TransportPage() {
       <Card>
         <CardHeader>
           <CardTitle className="font-headline">خدمات النقل البري</CardTitle>
-          <CardDescription>اطلب خدمة السفر أو إنجاز المعاملات بسهولة.</CardDescription>
+          <CardDescription>احجز مقعدك للسفر بين محافظات اليمن والسعودية.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -66,12 +144,24 @@ export default function TransportPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="from-city">مكان الانطلاق</Label>
-                <Input id="from-city" name="from-city" placeholder="مثال: صنعاء" required />
+                <Label>مكان الانطلاق (مدينة)</Label>
+                 <Combobox
+                  items={cities}
+                  placeholder="اختر مدينة الانطلاق"
+                  emptyMessage="لم يتم العثور على مدينة."
+                  value={fromCity}
+                  onSelect={setFromCity}
+                />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="to-city">مكان الوصول</Label>
-                <Input id="to-city" name="to-city" placeholder="مثال: الرياض" required />
+                <Label>مكان الوصول (مدينة)</Label>
+                <Combobox
+                  items={cities}
+                  placeholder="اختر مدينة الوصول"
+                  emptyMessage="لم يتم العثور على مدينة."
+                  value={toCity}
+                  onSelect={setToCity}
+                />
               </div>
             </div>
             
