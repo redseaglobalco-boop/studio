@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -25,6 +25,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="sm:max-w-xs p-0">
+                <SheetHeader>
+                  <SheetTitle className="p-4 font-headline">القائمة</SheetTitle>
+                </SheetHeader>
                 <SidebarNav />
             </SheetContent>
           </Sheet>
