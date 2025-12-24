@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function TransportPage() {
+  const [serviceType, setServiceType] = useState("السفر");
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -15,22 +17,31 @@ export default function TransportPage() {
     const phone = formData.get("phone");
     const from = formData.get("from-city");
     const to = formData.get("to-city");
-    const serviceType = formData.get("service-type");
+    const selectedService = formData.get("service-type");
     const passengers = formData.get("passengers");
 
-    const message = `
+    let message = `
       *طلب خدمة نقل بري جديدة*
 
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
       *مكان الانطلاق:* ${from}
       *مكان الوصول:* ${to}
-      *الخدمة المطلوبة:* ${serviceType}
+      *الخدمة المطلوبة:* ${selectedService}
       *عدد الركاب:* ${passengers}
+    `;
+
+    if (selectedService === "السفر") {
+        message += `
+      تم إرفاق صورة الجواز.`;
+    }
+
+    message += `
 
       الرجاء التواصل لتأكيد الطلب.
     `;
-    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
+
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message.trim())}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -67,7 +78,7 @@ export default function TransportPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>نوع الخدمة المطلوبة</Label>
-                <Select dir="rtl" name="service-type" defaultValue="travel">
+                <Select dir="rtl" name="service-type" defaultValue={serviceType} onValueChange={setServiceType}>
                   <SelectTrigger><SelectValue placeholder="اختر نوع الخدمة" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="السفر">السفر</SelectItem>
@@ -81,6 +92,14 @@ export default function TransportPage() {
                 <Input id="passengers" type="number" name="passengers" placeholder="1" defaultValue="1" required/>
               </div>
             </div>
+
+            {serviceType === 'السفر' && (
+              <div className="space-y-2">
+                <Label htmlFor="passport">إرفاق صورة الجواز</Label>
+                <Input id="passport" name="passport" type="file" className="file:ml-4 file:font-semibold file:text-primary" />
+                <p className="text-xs text-muted-foreground">مطلوب فقط في حالة السفر.</p>
+              </div>
+            )}
 
             <Button type="submit" className="w-full" size="lg">إرسال الطلب</Button>
           </form>
