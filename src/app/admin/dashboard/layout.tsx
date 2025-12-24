@@ -1,11 +1,8 @@
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 import { AdminBottomNav } from "@/components/admin/admin-bottom-nav";
-import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
-import { Logo } from "@/components/icons";
-import Link from "next/link";
 
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -29,14 +26,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="flex flex-col p-0">
-                    <SidebarNav />
+                    <SheetHeader className="p-4 border-b">
+                        <SheetTitle>القائمة</SheetTitle>
+                    </SheetHeader>
+                    <div className="flex-1 overflow-y-auto">
+                      <SidebarNav />
+                    </div>
                 </SheetContent>
             </Sheet>
             <div className="w-full flex-1">
                  {/* Can add a search bar here */}
             </div>
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
+        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 pb-20 md:pb-6">
             {children}
         </main>
         <AdminBottomNav />
