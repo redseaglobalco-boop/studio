@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users } from "lucide-react";
+import { Calendar as CalendarIcon, Users, Check, ChevronsUpDown } from "lucide-react";
 import { Plane } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -13,10 +13,85 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
 import { useToast } from "@/hooks/use-toast";
+
+const cities = [
+  { value: "jeddah", label: "جدة" },
+  { value: "riyadh", label: "الرياض" },
+  { value: "dammam", label: "الدمام" },
+  { value: "cairo", label: "القاهرة" },
+  { value: "dubai", label: "دبي" },
+  { value: "istanbul", label: "اسطنبول" },
+  { value: "london", label: "لندن" },
+];
+
+function Combobox({
+  items,
+  placeholder,
+  emptyMessage,
+  value,
+  onSelect
+}: {
+  items: { value: string; label: string }[];
+  placeholder: string;
+  emptyMessage: string;
+  value: string;
+  onSelect: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          className="w-full justify-between"
+        >
+          {value
+            ? items.find((item) => item.value === value)?.label
+            : placeholder}
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+        <Command>
+          <CommandInput placeholder={placeholder} />
+          <CommandEmpty>{emptyMessage}</CommandEmpty>
+          <CommandGroup>
+            {items.map((item) => (
+              <CommandItem
+                key={item.value}
+                value={item.value}
+                onSelect={(currentValue) => {
+                  onSelect(currentValue === value ? "" : currentValue);
+                  setOpen(false);
+                }}
+              >
+                <Check
+                  className={cn(
+                    "mr-2 h-4 w-4",
+                    value === item.value ? "opacity-100" : "opacity-0"
+                  )}
+                />
+                {item.label}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 
 export default function FlightsPage() {
   const [date, setDate] = useState<Date | undefined>();
+  const [fromCity, setFromCity] = useState('');
+  const [toCity, setToCity] = useState('');
+
   const { toast } = useToast();
   
   useEffect(() => {
@@ -29,8 +104,8 @@ export default function FlightsPage() {
       *طلب حجز طيران جديد*
 
       *شركة الطيران:* الخطوط السعودية
-      *من:* جدة
-      *إلى:* القاهرة
+      *من:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
+      *إلى:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
       *تاريخ السفر:* ${date ? format(date, "PPP") : "غير محدد"}
       *عدد المسافرين:* 1
 
@@ -75,30 +150,23 @@ export default function FlightsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>من (مدينة / دولة)</Label>
-                <Select dir="rtl">
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر مدينة المغادرة" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="jeddah">جدة</SelectItem>
-                    <SelectItem value="riyadh">الرياض</SelectItem>
-                    <SelectItem value="dammam">الدمام</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  items={cities}
+                  placeholder="اختر مدينة المغادرة"
+                  emptyMessage="لم يتم العثور على مدينة."
+                  value={fromCity}
+                  onSelect={setFromCity}
+                />
               </div>
               <div className="space-y-2">
                 <Label>إلى (مدينة / دولة)</Label>
-                 <Select dir="rtl">
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر مدينة الوصول" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="cairo">القاهرة</SelectItem>
-                    <SelectItem value="dubai">دبي</SelectItem>
-                    <SelectItem value="istanbul">اسطنبول</SelectItem>
-                    <SelectItem value="london">لندن</SelectItem>
-                  </SelectContent>
-                </Select>
+                <Combobox
+                  items={cities}
+                  placeholder="اختر مدينة الوصول"
+                  emptyMessage="لم يتم العثور على مدينة."
+                  value={toCity}
+                  onSelect={setToCity}
+                />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
