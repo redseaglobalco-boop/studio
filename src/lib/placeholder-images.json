@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "offer-1",
+      "description": "Flight offer to a modern city",
+      "imageUrl": "https://images.unsplash.com/photo-1493134799591-2c9eed26201a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwc2t5bGluZXxlbnwwfHx8fDE3NjY2MDAyMjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city skyline"
+    },
+    {
+      "id": "offer-2",
+      "description": "Hajj and Umrah package offer",
+      "imageUrl": "https://images.unsplash.com/photo-1693729615649-f947b031817e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxrYWFiYSUyMG1lY2NhfGVufDB8fHx8MTc2NjYxMTI1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kaaba mecca"
+    },
+    {
+      "id": "offer-3",
+      "description": "Land transportation offer",
+      "imageUrl": "https://images.unsplash.com/photo-1751973047320-3eeefd52c5e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxidXMlMjByb2FkfGVufDB8fHx8MTc2NjYxMTI1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bus road"
+    },
+    {
+      "id": "best-offer-1",
+      "description": "Best deal on a flight to an exotic location",
+      "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0cm9waWNhbCUyMGJlYWNofGVufDB8fHx8MTc2NjU3ODE5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tropical beach"
+    },
+    {
+      "id": "best-offer-2",
+      "description": "Special Hajj package",
+      "imageUrl": "https://images.unsplash.com/photo-1540567736792-f78f6242e4e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb3NxdWUlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjY2MTEyNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mosque interior"
+    },
+    {
+      "id": "best-offer-3",
+      "description": "Comfortable bus journey",
+      "imageUrl": "https://images.unsplash.com/photo-1760386128700-d752f805c116?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtb2Rlcm4lMjBidXN8ZW58MHx8fHwxNzY2NjExMjU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern bus"
+    },
+    {
+      "id": "tour-package-1",
+      "description": "Tour package in a historic city",
+      "imageUrl": "https://images.unsplash.com/photo-1671306811679-25fe9df06c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoaXN0b3JpYyUyMGNpdHl8ZW58MHx8fHwxNzY2NDk5MDI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "historic city"
+    },
+    {
+      "id": "tour-package-2",
+      "description": "Adventure tour in the mountains",
+      "imageUrl": "https://images.unsplash.com/photo-1610552050890-fe99536c2615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3VudGFpbiUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3NjY1NTAwNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "tour-package-3",
+      "description": "Relaxing beach vacation package",
+      "imageUrl": "https://images.unsplash.com/photo-1571497569639-7bd0fcd36c64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiZWFjaCUyMHJlc29ydHxlbnwwfHx8fDE3NjY2MDE4NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach resort"
+    },
+    {
+      "id": "hajj-package",
+      "description": "Pilgrims during Hajj",
+      "imageUrl": "https://images.unsplash.com/photo-1670607409952-785e81d21f01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYWpqJTIwcGlsZ3JpbWFnZXxlbnwwfHx8fDE3NjY2MTEyNTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hajj pilgrimage"
+    }
+  ]
 }

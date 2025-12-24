@@ -1,0 +1,122 @@
+import type { ImagePlaceholder } from './placeholder-images';
+import { PlaceHolderImages } from './placeholder-images';
+
+const getImage = (id: string): ImagePlaceholder | undefined => PlaceHolderImages.find(img => img.id === id);
+
+export const specialOffers = [
+  {
+    id: 1,
+    title: 'عرض خاص: رحلات إلى دبي',
+    description: 'خصم 20% على جميع الرحلات إلى دبي هذا الشهر.',
+    image: getImage('offer-1'),
+  },
+  {
+    id: 2,
+    title: 'باقات العمرة المميزة',
+    description: 'عمرة رجب بأفضل الأسعار والخدمات.',
+    image: getImage('offer-2'),
+  },
+  {
+    id: 3,
+    title: 'سفر بري مريح وآمن',
+    description: 'استمتع برحلات برية فاخرة بين مدن المملكة واليمن.',
+    image: getImage('offer-3'),
+  },
+];
+
+export const services = [
+  { name: 'تذاكر الطيران', href: '/flights', icon: 'Plane' },
+  { name: 'النقل البري', href: '/transport', icon: 'Bus' },
+  { name: 'الحج والعمرة', href: '/hajj-umrah', icon: 'Kaaba' },
+  { name: 'الباقات السياحية', href: '/tours', icon: 'Map' },
+];
+
+export const bestOffers = [
+  {
+    id: 1,
+    title: 'رحلة إلى المالديف',
+    description: 'استمتع بأجواء استوائية ساحرة.',
+    price: '5000 SAR',
+    image: getImage('best-offer-1'),
+  },
+  {
+    id: 2,
+    title: 'باقة حج ميسر',
+    description: 'شاملة الطيران والسكن.',
+    price: '15000 SAR',
+    image: getImage('best-offer-2'),
+  },
+  {
+    id: 3,
+    title: 'رحلة برية إلى الرياض',
+    description: 'باصات حديثة ومكيفة.',
+    price: '250 SAR',
+    image: getImage('best-offer-3'),
+  },
+];
+
+export const hajjUmrahPackages = [
+    {
+        type: 'عمرة اقتصادية',
+        price: '4,500 SAR',
+        duration: '10 أيام',
+        services: ['فنادق 3 نجوم', 'طيران مباشر', 'نقل داخلي'],
+        image: getImage('hajj-package'),
+    },
+    {
+        type: 'عمرة VIP',
+        price: '9,000 SAR',
+        duration: '7 أيام',
+        services: ['فنادق 5 نجوم', 'طيران أعمال', 'بوفيه مفتوح'],
+        image: getImage('hajj-package'),
+    },
+    {
+        type: 'حج ميسر',
+        price: '18,000 SAR',
+        duration: '21 يوم',
+        services: ['مخيمات مكيفة', 'طيران مباشر', 'جميع الوجبات'],
+        image: getImage('hajj-package'),
+    },
+];
+
+export const tourPackages = [
+    {
+        country: 'تركيا',
+        days: 8,
+        price: '3,500 SAR',
+        image: getImage('tour-package-1')
+    },
+    {
+        country: 'مصر',
+        days: 7,
+        price: '2,800 SAR',
+        image: getImage('tour-package-2')
+    },
+    {
+        country: 'جورجيا',
+        days: 10,
+        price: '4,200 SAR',
+        image: getImage('tour-package-3')
+    },
+];
+
+export const bookings = [
+  { id: 'BK001', customer: 'أحمد محمد', service: 'تذكرة طيران', date: '2024-07-20', status: 'مؤكد' },
+  { id: 'BK002', customer: 'فاطمة علي', service: 'نقل بري', date: '2024-07-21', status: 'قيد الانتظار' },
+  { id: 'BK003', customer: 'خالد عبدالله', service: 'باقة عمرة', date: '2024-07-18', status: 'مكتمل' },
+  { id: 'BK004', customer: 'سارة حسين', service: 'باقة سياحية', date: '2024-07-22', status: 'ملغي' },
+];
+
+export const users = [
+    { id: 'USR01', name: 'علي الأحمد', email: 'admin@example.com', role: 'Admin' },
+    { id: 'USR02', name: 'نورة سالم', email: 'staff@example.com', role: 'Staff' },
+    { id: 'USR03', name: 'يوسف خالد', email: 'viewer@example.com', role: 'Viewer' },
+];
+
+export const adminNavItems = [
+    { href: '/admin/dashboard', label: 'لوحة التحكم', icon: 'LayoutDashboard' },
+    { href: '/admin/dashboard/bookings', label: 'إدارة الحجوزات', icon: 'ListOrdered' },
+    { href: '/admin/dashboard/offers', label: 'إدارة العروض', icon: 'Tags' },
+    { href: '/admin/dashboard/users', label: 'إدارة المستخدمين', icon: 'Users' },
+    { href: '/admin/dashboard/settings', label: 'الإعدادات', icon: 'Settings' },
+];
