@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Phone, Mail, Building, FileText } from "lucide-react";
+import { Phone, Mail, Building, FileText, Shield } from "lucide-react";
 
 export default function AccountPage() {
   const openWhatsApp = (message = "مرحباً، لدي استفسار.") => {
@@ -51,6 +52,16 @@ export default function AccountPage() {
                     <FileText className="h-4 w-4 inline"/>
                     شروط الاستخدام
                 </Button>
+            </div>
+            <Separator />
+             <div className="space-y-2">
+                <h3 className="font-semibold">للمسؤولين</h3>
+                <Link href="/admin/login" className="block">
+                    <Button variant="outline" className="w-full justify-start gap-2">
+                        <Shield className="h-4 w-4" />
+                        دخول لوحة التحكم
+                    </Button>
+                </Link>
             </div>
         </CardContent>
       </Card>
