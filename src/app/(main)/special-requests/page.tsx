@@ -23,7 +23,7 @@ export default function SpecialRequestsPage() {
 
       تم إرفاق ملفات إضافية إن وجدت.
     `;
-    const whatsappUrl = `https://wa.me/966123456789?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 

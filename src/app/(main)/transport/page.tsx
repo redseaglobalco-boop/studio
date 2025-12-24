@@ -33,7 +33,7 @@ export default function TransportPage() {
 
       تم إرفاق صور المستندات.
     `;
-    const whatsappUrl = `https://wa.me/966123456788?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 

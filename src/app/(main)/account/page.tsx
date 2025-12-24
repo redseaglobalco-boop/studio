@@ -8,7 +8,7 @@ import { Phone, Mail, Building, FileText, Shield } from "lucide-react";
 
 export default function AccountPage() {
   const openWhatsApp = (message = "مرحباً، لدي استفسار.") => {
-    const whatsappUrl = `https://wa.me/966123456789?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -31,7 +31,7 @@ export default function AccountPage() {
             </div>
              <div className="flex items-center gap-4">
                 <Phone className="h-5 w-5 text-muted-foreground" />
-                <p>+966 12 345 6789</p>
+                <p>+967 779 313 300</p>
             </div>
           </div>
           <Separator />

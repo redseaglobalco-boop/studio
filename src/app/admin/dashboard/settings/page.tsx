@@ -37,15 +37,15 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="whatsapp-flights">مسؤول الطيران</Label>
-              <Input id="whatsapp-flights" defaultValue="+966123456789" />
+              <Input id="whatsapp-flights" defaultValue="+967779313300" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="whatsapp-transport">مسؤول النقل</Label>
-              <Input id="whatsapp-transport" defaultValue="+966123456788" />
+              <Input id="whatsapp-transport" defaultValue="+967779313300" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="whatsapp-hajj">مسؤول الحج والعمرة</Label>
-              <Input id="whatsapp-hajj" defaultValue="+966123456787" />
+              <Input id="whatsapp-hajj" defaultValue="+967779313300" />
             </div>
           </CardContent>
           <CardFooter className="border-t px-6 py-4">

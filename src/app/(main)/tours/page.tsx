@@ -12,7 +12,7 @@ export default function ToursPage() {
 
       أرغب في الحصول على تفاصيل إضافية حول الباقة السياحية إلى *${country}*.
     `;
-    const whatsappUrl = `https://wa.me/966123456789?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 

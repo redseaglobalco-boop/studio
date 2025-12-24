@@ -25,7 +25,7 @@ function RegistrationForm({ packageType }: { packageType: string }) {
       
       تم إرفاق صورة الجواز.
     `;
-    const whatsappUrl = `https://wa.me/966123456787?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 

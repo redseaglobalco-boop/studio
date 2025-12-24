@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, Check, ChevronsUpDown } from "lucide-react";
-import { Plane } from "lucide-react";
+import { Calendar as CalendarIcon, Users, Check, ChevronsUpDown, Plane } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -111,7 +110,7 @@ export default function FlightsPage() {
 
       الرجاء تأكيد الحجز.
     `;
-    const whatsappUrl = `https://wa.me/966123456789?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 
