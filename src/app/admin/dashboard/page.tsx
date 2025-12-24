@@ -1,26 +1,37 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PageHeader } from "@/components/admin/page-header"
 import { DollarSign, Users, Bus, Plane } from "lucide-react"
 
+const initialData = [
+  { name: "يناير", total: 0 },
+  { name: "فبراير", total: 0 },
+  { name: "مارس", total: 0 },
+  { name: "ابريل", total: 0 },
+  { name: "مايو", total: 0 },
+  { name: "يونيو", total: 0 },
+  { name: "يوليو", total: 0 },
+  { name: "اغسطس", total: 0 },
+  { name: "سبتمبر", total: 0 },
+  { name: "اكتوبر", total: 0 },
+  { name: "نوفمبر", total: 0 },
+  { name: "ديسمبر", total: 0 },
+];
+
 export default function DashboardPage() {
-  const data = [
-    { name: "يناير", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "فبراير", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "مارس", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "ابريل", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "مايو", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "يونيو", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "يوليو", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "اغسطس", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "سبتمبر", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "اكتوبر", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "نوفمبر", total: Math.floor(Math.random() * 5000) + 1000 },
-    { name: "ديسمبر", total: Math.floor(Math.random() * 5000) + 1000 },
-  ]
+  const [data, setData] = useState(initialData);
+
+  useEffect(() => {
+    setData(initialData.map(item => ({
+      ...item,
+      total: Math.floor(Math.random() * 5000) + 1000
+    })));
+  }, []);
+
 
   return (
     <>
