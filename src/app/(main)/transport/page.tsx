@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, FileImage } from "lucide-react";
+import { Calendar as CalendarIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -22,14 +22,24 @@ export default function TransportPage() {
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+    const from = formData.get("from-city");
+    const to = formData.get("to-city");
+    const departureTime = formData.get("departure-time");
+    const passengers = formData.get("passengers");
+
     const message = `
       *طلب حجز نقل بري جديد*
 
-      *من:* صنعاء
-      *إلى:* الرياض
+      *الاسم:* ${name}
+      *رقم الهاتف:* ${phone}
+      *من:* ${from}
+      *إلى:* ${to}
       *تاريخ السفر:* ${date ? format(date, "PPP") : "غير محدد"}
-      *وقت الانطلاق:* 08:00 صباحاً
-      *عدد الركاب:* 1
+      *وقت الانطلاق:* ${departureTime}
+      *عدد الركاب:* ${passengers}
 
       تم إرفاق صور المستندات.
     `;
@@ -48,8 +58,18 @@ export default function TransportPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
+                <Label htmlFor="name">الاسم الكامل</Label>
+                <Input id="name" name="name" placeholder="ادخل اسمك الكامل" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">رقم الهاتف</Label>
+                <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
                 <Label>من</Label>
-                <Select dir="rtl">
+                <Select dir="rtl" name="from-city" defaultValue="sanaa">
                   <SelectTrigger><SelectValue placeholder="اختر مدينة الانطلاق" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="sanaa">صنعاء</SelectItem>
@@ -60,7 +80,7 @@ export default function TransportPage() {
               </div>
               <div className="space-y-2">
                 <Label>إلى</Label>
-                <Select dir="rtl">
+                <Select dir="rtl" name="to-city" defaultValue="riyadh">
                   <SelectTrigger><SelectValue placeholder="اختر مدينة الوصول" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="riyadh">الرياض</SelectItem>
@@ -86,21 +106,17 @@ export default function TransportPage() {
               </div>
               <div className="space-y-2">
                 <Label>وقت الانطلاق</Label>
-                <Input type="time" defaultValue="08:00" />
+                <Input type="time" name="departure-time" defaultValue="08:00" />
               </div>
                <div className="space-y-2">
                 <Label>عدد الركاب</Label>
-                <Input type="number" placeholder="1" />
+                <Input type="number" name="passengers" placeholder="1" defaultValue="1" />
               </div>
             </div>
 
             <div className="space-y-4">
                 <h3 className="font-medium">المرفقات</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                     <div className="space-y-2">
-                        <Label htmlFor="id-card">صورة البطاقة الإلكترونية</Label>
-                        <Input id="id-card" type="file" className="file:ml-4 file:font-semibold file:text-primary"/>
-                    </div>
                      <div className="space-y-2">
                         <Label htmlFor="passport">صورة جواز السفر</Label>
                         <Input id="passport" type="file" className="file:ml-4 file:font-semibold file:text-primary"/>
