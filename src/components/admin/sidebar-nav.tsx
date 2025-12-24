@@ -45,13 +45,15 @@ export function SidebarNav() {
         })}
       </nav>
       <div className="mt-auto p-4">
-        <Link href="/">
+        <Link href="/admin/login">
             <Button variant="ghost" className="w-full justify-start gap-2">
                 <LogOut className="h-4 w-4" />
-                العودة للموقع
+                تسجيل الخروج
             </Button>
         </Link>
       </div>
     </div>
   );
 }
+
+    
