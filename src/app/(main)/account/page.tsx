@@ -43,20 +43,15 @@ export default function AccountPage() {
           <Separator />
           <div className="space-y-2">
             <h3 className="font-semibold">تواصل معنا</h3>
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon" asChild>
-                    <a href="https://wa.me/967779313300" target="_blank" rel="noopener noreferrer">
-                       <WhatsAppIcon />
-                    </a>
-                </Button>
-                 <Button variant="outline" size="icon" asChild>
+            <div className="flex items-center gap-4">
+                 <Button variant="outline" size="lg" asChild>
                     <a href="https://www.facebook.com/redseaglobalco" target="_blank" rel="noopener noreferrer">
-                        <Facebook className="h-5 w-5" />
+                        <Facebook className="h-6 w-6" />
                     </a>
                 </Button>
-                 <Button variant="outline" size="icon" asChild>
+                 <Button variant="outline" size="lg" asChild>
                     <a href="https://www.instagram.com/redseaglobalco" target="_blank" rel="noopener noreferrer">
-                        <Instagram className="h-5 w-5" />
+                        <Instagram className="h-6 w-6" />
                     </a>
                 </Button>
             </div>
@@ -65,7 +60,7 @@ export default function AccountPage() {
           <div className="space-y-2">
             <h3 className="font-semibold">تحتاج مساعدة؟</h3>
             <Button onClick={() => openWhatsApp()} className="w-full" size="lg">
-                <Phone className="ml-2 h-4 w-4"/>
+                <WhatsAppIcon className="ml-2 h-5 w-5"/>
                 تواصل مع خدمة العملاء عبر واتساب
             </Button>
           </div>
