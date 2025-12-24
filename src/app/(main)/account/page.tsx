@@ -59,7 +59,7 @@ export default function AccountPage() {
                 <Link href="/admin/login" className="block">
                     <Button variant="outline" className="w-full justify-start gap-2">
                         <Shield className="h-4 w-4" />
-                        دخول لوحة التحكم
+                        تسجيل الدخول
                     </Button>
                 </Link>
             </div>
