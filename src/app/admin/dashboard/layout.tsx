@@ -2,7 +2,7 @@ import { SidebarNav } from "@/components/admin/sidebar-nav";
 import { AdminBottomNav } from "@/components/admin/admin-bottom-nav";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/icons";
 import Link from "next/link";
@@ -39,6 +39,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6">
             {children}
         </main>
+        <AdminBottomNav />
       </div>
     </div>
   );
