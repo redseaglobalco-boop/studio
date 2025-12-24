@@ -14,6 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from "@/components/ui/command";
 import { useToast } from "@/hooks/use-toast";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const cities = [
   { value: "jeddah", label: "جدة" },
@@ -85,6 +86,51 @@ function Combobox({
   );
 }
 
+function BookingForm({ fromCity, toCity, travelDate }: { fromCity: string, toCity: string, travelDate: Date | undefined }) {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const name = formData.get("name");
+    const phone = formData.get("phone");
+
+    const message = `
+      *طلب حجز طيران جديد*
+
+      *الاسم:* ${name}
+      *رقم الهاتف:* ${phone}
+
+      *شركة الطيران:* الخطوط السعودية
+      *من:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
+      *إلى:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
+      *تاريخ السفر:* ${travelDate ? format(travelDate, "PPP") : "غير محدد"}
+      *عدد المسافرين:* 1
+
+      تم إرفاق صورة الجواز.
+      الرجاء تأكيد الحجز.
+    `;
+    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank");
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="name">الاسم الكامل</Label>
+        <Input id="name" name="name" placeholder="ادخل اسمك الكامل" required />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="phone">رقم الهاتف</Label>
+        <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="passport">صورة الجواز</Label>
+        <Input id="passport" name="passport" type="file" required className="file:ml-4 file:font-semibold file:text-primary"/>
+      </div>
+      <Button type="submit" className="w-full">إرسال طلب الحجز</Button>
+    </form>
+  );
+}
+
 
 export default function FlightsPage() {
   const [date, setDate] = useState<Date | undefined>();
@@ -98,21 +144,6 @@ export default function FlightsPage() {
     setDate(new Date());
   }, []);
 
-  const handleBooking = () => {
-    const message = `
-      *طلب حجز طيران جديد*
-
-      *شركة الطيران:* الخطوط السعودية
-      *من:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
-      *إلى:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
-      *تاريخ السفر:* ${date ? format(date, "PPP") : "غير محدد"}
-      *عدد المسافرين:* 1
-
-      الرجاء تأكيد الحجز.
-    `;
-    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank");
-  };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -215,7 +246,20 @@ export default function FlightsPage() {
                     </div>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                          <p className="font-bold text-lg text-primary">850 SAR</p>
-                         <Button onClick={handleBooking} className="w-full sm:w-auto">حجز</Button>
+                          <Dialog>
+                            <DialogTrigger asChild>
+                                <Button className="w-full sm:w-auto">حجز</Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-[425px]">
+                                <DialogHeader>
+                                    <DialogTitle>إكمال الحجز</DialogTitle>
+                                    <DialogDescription>
+                                        الرجاء إدخال بياناتك لإرسال طلب الحجز.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <BookingForm fromCity={fromCity} toCity={toCity} travelDate={date} />
+                            </DialogContent>
+                          </Dialog>
                     </div>
                 </CardContent>
             </Card>
