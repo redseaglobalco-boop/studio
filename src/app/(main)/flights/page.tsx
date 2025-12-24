@@ -107,7 +107,6 @@ function BookingForm({ fromCity, toCity, travelDate }: { fromCity: string, toCit
       *تاريخ السفر:* ${travelDate ? format(travelDate, "PPP") : "غير محدد"}
       *عدد المسافرين:* 1
 
-      تم إرفاق صورة الجواز.
       الرجاء تأكيد الحجز.
     `;
     const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
@@ -123,10 +122,6 @@ function BookingForm({ fromCity, toCity, travelDate }: { fromCity: string, toCit
       <div className="space-y-2">
         <Label htmlFor="phone">رقم الهاتف</Label>
         <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="passport">صورة الجواز</Label>
-        <Input id="passport" name="passport" type="file" required className="file:ml-4 file:font-semibold file:text-primary"/>
       </div>
       <Button type="submit" className="w-full">إرسال طلب الحجز</Button>
     </form>

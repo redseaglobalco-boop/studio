@@ -109,14 +109,6 @@ export default function TransportPage() {
       *مكان الوصول:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
       *الخدمة المطلوبة:* ${selectedService}
       *عدد الركاب:* ${passengers}
-    `;
-
-    if (selectedService === "السفر") {
-        message += `
-      تم إرفاق صورة الجواز.`;
-    }
-
-    message += `
 
       الرجاء التواصل لتأكيد الطلب.
     `;
@@ -184,14 +176,6 @@ export default function TransportPage() {
                 <Input id="passengers" type="number" name="passengers" placeholder="1" defaultValue="1" required/>
               </div>
             </div>
-
-            {serviceType === 'السفر' && (
-              <div className="space-y-2">
-                <Label htmlFor="passport">إرفاق صورة الجواز</Label>
-                <Input id="passport" name="passport" type="file" required className="file:ml-4 file:font-semibold file:text-primary" />
-                <p className="text-xs text-muted-foreground">مطلوب فقط في حالة السفر.</p>
-              </div>
-            )}
 
             <Button type="submit" className="w-full" size="lg">إرسال الطلب</Button>
           </form>

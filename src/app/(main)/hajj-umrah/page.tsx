@@ -22,8 +22,6 @@ function RegistrationForm({ packageType }: { packageType: string }) {
       *نوع الباقة:* ${packageType}
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
-      
-      تم إرفاق صورة الجواز.
     `;
     const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
@@ -38,10 +36,6 @@ function RegistrationForm({ packageType }: { packageType: string }) {
       <div className="space-y-2">
         <Label htmlFor="phone">رقم الهاتف</Label>
         <Input id="phone" name="phone" placeholder="ادخل رقم هاتفك" type="tel" required />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="passport">صورة الجواز</Label>
-        <Input id="passport" name="passport" type="file" required />
       </div>
       <Button type="submit" className="w-full">تسجيل الآن</Button>
     </form>

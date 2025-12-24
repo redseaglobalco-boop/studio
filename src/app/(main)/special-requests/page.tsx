@@ -21,7 +21,6 @@ export default function SpecialRequestsPage() {
       *الوصف:*
       ${description}
 
-      تم إرفاق ملفات إضافية إن وجدت.
     `;
     const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
@@ -60,11 +59,6 @@ export default function SpecialRequestsPage() {
                 rows={6}
                 required
               />
-            </div>
-             <div className="space-y-2">
-              <Label htmlFor="attachments">إرفاق ملفات (اختياري)</Label>
-              <Input id="attachments" name="attachments" type="file" className="file:ml-4 file:font-semibold file:text-primary"/>
-              <p className="text-xs text-muted-foreground">يمكنك إرفاق صور، جداول رحلات، أو أي مستندات أخرى.</p>
             </div>
             <Button type="submit" className="w-full" size="lg">إرسال الطلب</Button>
           </form>
