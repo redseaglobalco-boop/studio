@@ -63,10 +63,9 @@ function Combobox({
               {items.map((item) => (
                 <CommandItem
                   key={item.value}
-                  value={item.label} 
-                  onSelect={(currentLabel) => {
-                    const selectedValue = items.find(i => i.label === currentLabel)?.value || "";
-                    onSelect(selectedValue === value ? "" : selectedValue);
+                  value={item.value}
+                  onSelect={(currentValue) => {
+                    onSelect(currentValue === value ? "" : currentValue);
                     setOpen(false);
                   }}
                 >
@@ -201,5 +200,3 @@ export default function TransportPage() {
     </div>
   );
 }
-
-    
