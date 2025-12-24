@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "cmdk";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -97,7 +97,6 @@ export default function TransportPage() {
     const formData = new FormData(e.target as HTMLFormElement);
     const name = formData.get("name") as string;
     const phone = formData.get("phone");
-    const selectedService = formData.get("service-type");
     const passengers = formData.get("passengers");
 
     let message = `
@@ -107,11 +106,11 @@ export default function TransportPage() {
 *رقم الهاتف:* ${phone}
 *مكان الانطلاق:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
 *مكان الوصول:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
-*الخدمة المطلوبة:* ${selectedService}
+*الخدمة المطلوبة:* ${serviceType}
 *عدد الركاب:* ${passengers}
 `;
 
-    if (selectedService === 'السفر') {
+    if (serviceType === 'السفر') {
         const firstName = name ? name.split(' ')[0] : '';
         message += `
 سيدي العميل "${firstName}" الرجاء إرسال صورة الجواز هنا.
@@ -171,7 +170,7 @@ export default function TransportPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>نوع الخدمة المطلوبة</Label>
-                <Select dir="rtl" name="service-type" defaultValue={serviceType} onValueChange={setServiceType}>
+                <Select dir="rtl" name="service-type" value={serviceType} onValueChange={setServiceType}>
                   <SelectTrigger><SelectValue placeholder="اختر نوع الخدمة" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="السفر">السفر</SelectItem>
