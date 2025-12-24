@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
-import { Calendar as CalendarIcon, Users, Plane } from "lucide-react";
+import { Calendar as CalendarIcon, Users } from "lucide-react";
+import { Plane } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -12,12 +13,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/use-toast";
 
 export default function FlightsPage() {
   const [date, setDate] = useState<Date | undefined>();
+  const { toast } = useToast();
   
   useEffect(() => {
+    // We are setting the date on the client side to avoid hydration mismatch
     setDate(new Date());
   }, []);
 
@@ -72,11 +75,30 @@ export default function FlightsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>من (مدينة / دولة)</Label>
-                <Input placeholder="مثال: جدة" />
+                <Select dir="rtl">
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر مدينة المغادرة" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="jeddah">جدة</SelectItem>
+                    <SelectItem value="riyadh">الرياض</SelectItem>
+                    <SelectItem value="dammam">الدمام</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="space-y-2">
                 <Label>إلى (مدينة / دولة)</Label>
-                <Input placeholder="مثال: القاهرة" />
+                 <Select dir="rtl">
+                  <SelectTrigger>
+                    <SelectValue placeholder="اختر مدينة الوصول" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="cairo">القاهرة</SelectItem>
+                    <SelectItem value="dubai">دبي</SelectItem>
+                    <SelectItem value="istanbul">اسطنبول</SelectItem>
+                    <SelectItem value="london">لندن</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
