@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -15,8 +16,15 @@ import { PageHeader } from "@/components/admin/page-header"
 import { toast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
+    const [whatsappFlights, setWhatsappFlights] = useState("+967779313300");
+    const [whatsappTransport, setWhatsappTransport] = useState("+967779313300");
+    const [whatsappHajj, setWhatsappHajj] = useState("+9G7779313300");
+    const [appName, setAppName] = useState("درب البحر الأحمر");
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // In a real app, you would save these values to a backend.
+    // For this prototype, we are just updating the state.
     toast({
       title: "تم الحفظ!",
       description: "تم تحديث الإعدادات بنجاح.",
@@ -37,15 +45,15 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="whatsapp-flights">مسؤول الطيران</Label>
-              <Input id="whatsapp-flights" defaultValue="+967779313300" />
+              <Input id="whatsapp-flights" value={whatsappFlights} onChange={(e) => setWhatsappFlights(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="whatsapp-transport">مسؤول النقل</Label>
-              <Input id="whatsapp-transport" defaultValue="+967779313300" />
+              <Input id="whatsapp-transport" value={whatsappTransport} onChange={(e) => setWhatsappTransport(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label htmlFor="whatsapp-hajj">مسؤول الحج والعمرة</Label>
-              <Input id="whatsapp-hajj" defaultValue="+967779313300" />
+              <Input id="whatsapp-hajj" value={whatsappHajj} onChange={(e) => setWhatsappHajj(e.target.value)} />
             </div>
           </CardContent>
           <CardFooter className="border-t px-6 py-4">
@@ -63,7 +71,7 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="app-name">اسم التطبيق</Label>
-              <Input id="app-name" defaultValue="درب البحر الأحمر" />
+              <Input id="app-name" value={appName} onChange={(e) => setAppName(e.target.value)} />
             </div>
              <div className="space-y-2">
               <Label htmlFor="logo">شعار التطبيق</Label>
