@@ -128,8 +128,7 @@ export default function HajjUmrahPage() {
             )}
             <CardContent className="p-6 flex-1">
               <h3 className="font-headline text-xl font-bold">{pkg.type}</h3>
-              <p className="text-2xl font-bold text-primary my-2">{pkg.price}</p>
-              <p className="text-muted-foreground font-semibold">{pkg.duration}</p>
+              <p className="text-muted-foreground font-semibold my-2">{pkg.duration}</p>
               <ul className="mt-4 space-y-2 text-sm">
                 {pkg.services.map((service) => (
                   <li key={service} className="flex items-center gap-2">

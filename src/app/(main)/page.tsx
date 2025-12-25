@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Plane, Bus, Map } from "lucide-react";
-import { KaabaIcon } from "@/components/icons";
+import { KaabaIcon, Logo } from "@/components/icons";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
@@ -48,6 +48,16 @@ export default function HomePage() {
         </Carousel>
       </section>
 
+      <section className="relative overflow-hidden mb-8 py-4 bg-muted">
+        <div className="flex animate-marquee">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="flex-shrink-0 mx-4">
+              <Logo className="h-10 opacity-70" />
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="mb-8">
         <h2 className="font-headline text-2xl font-bold mb-4">خدماتنا</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -89,9 +99,8 @@ export default function HomePage() {
                 <h3 className="font-headline text-lg font-bold">{offer.title}</h3>
                 <p className="text-muted-foreground text-sm">{offer.description}</p>
               </CardContent>
-              <CardFooter className="p-4 flex justify-between items-center">
-                <span className="font-bold text-primary">{offer.price}</span>
-                <Button variant="secondary">حجز الآن</Button>
+              <CardFooter className="p-4">
+                <Button variant="secondary" className="w-full">حجز الآن</Button>
               </CardFooter>
             </Card>
           ))}

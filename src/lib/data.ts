@@ -36,21 +36,21 @@ export const bestOffers = [
     id: 1,
     title: 'رحلة إلى المالديف',
     description: 'استمتع بأجواء استوائية ساحرة.',
-    price: '5000 SAR',
+    price: 'اطلب السعر',
     image: getImage('best-offer-1'),
   },
   {
     id: 2,
     title: 'باقة حج ميسر',
     description: 'شاملة الطيران والسكن.',
-    price: '15000 SAR',
+    price: 'اطلب السعر',
     image: getImage('best-offer-2'),
   },
   {
     id: 3,
     title: 'رحلة برية إلى الرياض',
     description: 'باصات حديثة ومكيفة.',
-    price: '250 SAR',
+    price: 'اطلب السعر',
     image: getImage('best-offer-3'),
   },
 ];
@@ -58,21 +58,21 @@ export const bestOffers = [
 export const hajjUmrahPackages = [
     {
         type: 'عمرة اقتصادية',
-        price: '4,500 SAR',
+        price: 'اطلب السعر',
         duration: '10 أيام',
         services: ['فنادق 3 نجوم', 'طيران مباشر', 'نقل داخلي'],
         image: getImage('hajj-package'),
     },
     {
         type: 'عمرة VIP',
-        price: '9,000 SAR',
+        price: 'اطلب السعر',
         duration: '7 أيام',
         services: ['فنادق 5 نجوم', 'طيران أعمال', 'بوفيه مفتوح'],
         image: getImage('hajj-package'),
     },
     {
         type: 'حج ميسر',
-        price: '18,000 SAR',
+        price: 'اطلب السعر',
         duration: '21 يوم',
         services: ['مخيمات مكيفة', 'طيران مباشر', 'جميع الوجبات'],
         image: getImage('hajj-package'),
@@ -83,19 +83,19 @@ export const tourPackages = [
     {
         country: 'تركيا',
         days: 8,
-        price: '3,500 SAR',
+        price: 'اطلب السعر',
         image: getImage('tour-package-1')
     },
     {
         country: 'مصر',
         days: 7,
-        price: '2,800 SAR',
+        price: 'اطلب السعر',
         image: getImage('tour-package-2')
     },
     {
         country: 'جورجيا',
         days: 10,
-        price: '4,200 SAR',
+        price: 'اطلب السعر',
         image: getImage('tour-package-3')
     },
 ];
