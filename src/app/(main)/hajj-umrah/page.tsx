@@ -25,7 +25,7 @@ function RegistrationForm({ packageType }: { packageType: string }) {
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
     `;
-    const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/967780063006?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -63,7 +63,7 @@ export default function HajjUmrahPage() {
     
         message += `\nالرجاء التواصل لتأكيد الطلب.`;
     
-        const whatsappUrl = `https://wa.me/967779313300?text=${encodeURIComponent(message.trim())}`;
+        const whatsappUrl = `https://wa.me/967780063006?text=${encodeURIComponent(message.trim())}`;
         window.open(whatsappUrl, "_blank");
       };
 

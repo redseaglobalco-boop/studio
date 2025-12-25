@@ -16,9 +16,9 @@ import { PageHeader } from "@/components/admin/page-header"
 import { toast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
-    const [whatsappFlights, setWhatsappFlights] = useState("+967779313300");
-    const [whatsappTransport, setWhatsappTransport] = useState("+967779313300");
-    const [whatsappHajj, setWhatsappHajj] = useState("+9G7779313300");
+    const [whatsappFlights, setWhatsappFlights] = useState("+967780063006");
+    const [whatsappTransport, setWhatsappTransport] = useState("+967780063006");
+    const [whatsappHajj, setWhatsappHajj] = useState("+967780063006");
     const [appName, setAppName] = useState("درب البحر الأحمر");
 
   const handleSubmit = (e: React.FormEvent) => {
