@@ -38,7 +38,7 @@ export default function ToursPage() {
             )}
             <CardContent className="p-4 flex-1">
               <h3 className="font-headline text-xl font-bold">{pkg.country}</h3>
-              <p className="text-muted-foreground text-sm">{pkg.days} أيام / {pkg.days - 1} ليالي</p>
+              <p className="text-muted-foreground text-sm">{pkg.days}</p>
             </CardContent>
             <CardFooter className="p-4">
               <Button variant="secondary" className="w-full" onClick={() => handleBooking(pkg.country)}>تفاصيل وحجز</Button>

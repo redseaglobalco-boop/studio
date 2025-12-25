@@ -1,3 +1,4 @@
+
 import type { ImagePlaceholder } from './placeholder-images';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -59,21 +60,21 @@ export const hajjUmrahPackages = [
     {
         type: 'عمرة اقتصادية',
         price: 'اطلب السعر',
-        duration: '10 أيام',
+        duration: 'إقامة مريحة',
         services: ['فنادق 3 نجوم', 'طيران مباشر', 'نقل داخلي'],
         image: getImage('hajj-package'),
     },
     {
         type: 'عمرة VIP',
         price: 'اطلب السعر',
-        duration: '7 أيام',
+        duration: 'إقامة فاخرة',
         services: ['فنادق 5 نجوم', 'طيران أعمال', 'بوفيه مفتوح'],
         image: getImage('hajj-package'),
     },
     {
         type: 'حج ميسر',
         price: 'اطلب السعر',
-        duration: '21 يوم',
+        duration: 'شاملة',
         services: ['مخيمات مكيفة', 'طيران مباشر', 'جميع الوجبات'],
         image: getImage('hajj-package'),
     },
@@ -82,19 +83,19 @@ export const hajjUmrahPackages = [
 export const tourPackages = [
     {
         country: 'تركيا',
-        days: 8,
+        days: 'باقة مميزة',
         price: 'اطلب السعر',
         image: getImage('tour-package-1')
     },
     {
         country: 'مصر',
-        days: 7,
+        days: 'باقة مميزة',
         price: 'اطلب السعر',
         image: getImage('tour-package-2')
     },
     {
         country: 'جورجيا',
-        days: 10,
+        days: 'باقة مميزة',
         price: 'اطلب السعر',
         image: getImage('tour-package-3')
     },
@@ -103,7 +104,7 @@ export const tourPackages = [
 export const bookings = [
   { id: 'BK001', customer: 'أحمد محمد', service: 'تذكرة طيران', date: '2024-07-20', status: 'مؤكد' },
   { id: 'BK002', customer: 'فاطمة علي', service: 'نقل بري', date: '2024-07-21', status: 'قيد الانتظار' },
-  { id: 'BK003', customer: 'خالد عبدالله', service: 'باقة عمرة', date: '2024-07-18', status: 'مكتمل' },
+  { id: 'BK003', customer: 'باقة عمرة', date: '2024-07-18', status: 'مكتمل' },
   { id: 'BK004', customer: 'سارة حسين', service: 'باقة سياحية', date: '2024-07-22', status: 'ملغي' },
 ];
 
