@@ -6,9 +6,9 @@ const getImage = (id: string): ImagePlaceholder | undefined => PlaceHolderImages
 export const specialOffers = [
   {
     id: 1,
-    title: 'عرض خاص: رحلات إلى دبي',
-    description: 'خصم 20% على جميع الرحلات إلى دبي هذا الشهر.',
-    image: getImage('offer-1'),
+    title: 'باقات سياحية الى تركيا',
+    description: 'اكتشف جمال تركيا مع باقاتنا المتكاملة',
+    image: getImage('tour-package-1'),
   },
   {
     id: 2,
