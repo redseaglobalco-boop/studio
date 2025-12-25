@@ -107,7 +107,6 @@ export default function FlightsPage() {
     const name = formData.get("name");
     const phone = formData.get("phone");
     const passengers = formData.get("passengers");
-    const airline = formData.get("airline");
 
     const message = `
       *طلب حجز طيران جديد*
@@ -115,7 +114,6 @@ export default function FlightsPage() {
       *الاسم:* ${name}
       *رقم الهاتف:* ${phone}
 
-      *شركة الطيران:* ${airline || 'غير محدد'}
       *من:* ${cities.find(c => c.value === fromCity)?.label || 'غير محدد'}
       *إلى:* ${cities.find(c => c.value === toCity)?.label || 'غير محدد'}
       *تاريخ السفر:* ${date ? format(date, "PPP") : "غير محدد"}
@@ -171,30 +169,6 @@ export default function FlightsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>شركة الطيران</Label>
-                <Select dir="rtl" name="airline">
-                  <SelectTrigger>
-                    <SelectValue placeholder="اختر شركة الطيران" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="saudia">الخطوط السعودية</SelectItem>
-                    <SelectItem value="yemenia">الخطوط الجوية اليمنية</SelectItem>
-                    <SelectItem value="flynas">طيران ناس</SelectItem>
-                    <SelectItem value="flyadeal">طيران أديل</SelectItem>
-                    <SelectItem value="emirates">طيران الإمارات</SelectItem>
-                    <SelectItem value="qatar-airways">الخطوط الجوية القطرية</SelectItem>
-                    <SelectItem value="other">أخرى</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-               <div className="space-y-2">
-                <Label htmlFor="passengers">عدد المسافرين</Label>
-                <Input id="passengers" type="number" name="passengers" placeholder="1" defaultValue="1" required/>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="space-y-2">
                 <Label>تاريخ السفر</Label>
                 <Popover>
@@ -215,8 +189,12 @@ export default function FlightsPage() {
                   </PopoverContent>
                 </Popover>
               </div>
+               <div className="space-y-2">
+                <Label htmlFor="passengers">عدد المسافرين</Label>
+                <Input id="passengers" type="number" name="passengers" placeholder="1" defaultValue="1" required/>
+              </div>
             </div>
-
+            
             <Button type="submit" className="w-full" size="lg">إرسال طلب الحجز</Button>
           </form>
         </CardContent>
